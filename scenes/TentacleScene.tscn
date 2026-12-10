@@ -1,0 +1,85 @@
+[gd_scene load_steps=5 format=3 uid="uid://versatile-tentacle-scene"]
+
+[ext_resource type="Script" uid="uid://versatile-tentacle-script" path="res://scripts/Arm.gd" id="1_versatile"]
+
+[ext_resource type="Shader" uid="uid://shadow-shader" path="res://shaders/canvas_group_shadow.gdshader" id="2_shadow"]
+[ext_resource type="Shader" uid="uid://outline-shader" path="res://shaders/outline.gdshader" id="3_outline"]
+[ext_resource type="Shader" uid="uid://two-tone-shader" path="res://shaders/canvas_group_two_tone.gdshader" id="4_tone"]
+[ext_resource type="PackedScene" uid="uid://eye-scene" path="res://scenes/Eye.tscn" id="5_eye"]
+
+[sub_resource type="Curve" id="Curve_versatile"]
+_data = [Vector2(0, 0.987436), 0.0, 0.0, 0, 0, Vector2(1, 0.0534794), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
+shader = ExtResource("2_shadow")
+shader_parameter/shadow_color = Color(0.078, 0.137, 0.227, 0.25)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+shader = ExtResource("3_outline")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_size = 1.0
+shader_parameter/alpha_threshold = 0.8
+shader_parameter/outline_samples = 4
+shader_parameter/shade_color = Color(1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_two_tone"]
+shader = ExtResource("4_tone")
+shader_parameter/light_color = Color(0.996, 0.882, 0.722, 1)
+shader_parameter/dark_color = Color(0.831, 0.776, 0.573, 1)
+shader_parameter/shade_ratio = 0.3
+
+[node name="VersatileTentacle" type="Node2D" pin_order="1"]
+script = ExtResource("1_versatile")
+base_node = NodePath("BaseLine")
+shadow_node = NodePath("ShadowLine")
+target = NodePath("ArmTarget")
+num_segments = 24
+max_length = 128.0
+ik_iterations = 2
+constraint_iterations = 10
+enable_constraints = true
+operation_mode = 0
+wave_amplitude = 2.5
+wave_frequency = 2.0
+wave_speed = 3.0
+random_amplitude = 1.0
+random_frequency = 1.0
+follow_smoothness = 0.1
+line_width = 24.0
+min_shadow_offset = Vector2(0, 5)
+max_shadow_offset = Vector2(0, 20)
+segment_spacing = 2
+eye_offset_distance = 4.0
+
+[node name="ArmTarget" type="Node2D" pin_order="2"]
+position = Vector2(365, 160)
+z_index = 2
+
+[node name="Camera2D" type="Camera2D" parent="." pin_order="3"]
+visible = false
+position = Vector2(268, 257)
+zoom = Vector2(5, 5)
+
+[node name="DebugDraw" type="Node2D" parent="." pin_order="4" node_paths=PackedStringArray("VersatileTentacle")]
+process_mode = 3
+
+[node name="DemoController" type="Node2D" parent="." pin_order="5" node_paths=PackedStringArray("VersatileTentacle")]
+script = ExtResource("demo_controller")
+
+[node name="BaseLine" type="Line2D" parent="VersatileTentacle" pin_order="6"]
+position = Vector2(256, 256)
+width = 24.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="ShadowLine" type="Line2D" parent="VersatileTentacle" pin_order="7"]
+position = Vector2(256, 256)
+width = 24.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="EyeContainer" type="Node2D" parent="VersatileTentacle" pin_order="8"]
+position = Vector2(256, 256)

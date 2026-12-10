@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://versatile-eye-scene"]
+
+[ext_resource type="Script" uid="uid://versatile-eye-script" path="res://scripts/Eye.gd" id="1_eye"]
+
+[node name="Eye" type="Node2D" pin_order="1"]
+script = ExtResource("1_eye")
+position = Vector2(0, 0)
+size = Vector2(16, 16)
