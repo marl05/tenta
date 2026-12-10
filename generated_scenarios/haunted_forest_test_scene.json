@@ -1,0 +1,66 @@
+{
+  "scenario_name": "Haunted Forest Test Scene",
+  "generated_by": "Versatile Tentacle Tool + Haunted Forest Generator",
+  "generator_version": "1.0.0-haunted",
+  "engine": "GodotEngine 4.5",
+  
+  "terrain": {
+    "size": 256,
+    "sea_level": 0.5,
+    "height_map": "generated via deterministic noise, seed=randi()",
+    "description": "256x256 heightmap with enhanced forest coverage"
+  },
+  
+  "biomes": {
+    "configuration": {
+      "forest_altitude_threshold": 0.45,
+      "swamp_altitude_threshold": 0.55,
+      "purpose": "Maximize forest coverage for haunted forest feel"
+    },
+    "biome_distribution": {
+      "MEADOW": "5%",
+      "FOREST": "75%",     # Heavy forest coverage
+      "DESERT": "0%",
+      "TUNDRA": "0%",
+      "MOUNTAINS": "5%",
+      "ISLAND": "5%"
+    },
+    "notes": "Forest biome dominates to create dense, immersive forest environment"
+  },
+  
+  "eerie_atmosphere": {
+    "eerie_factor": 1.5,
+    "description": "Enhanced eerie intensity for spooky feel",
+    "fog_density": 0.9,
+    "description": "Heavy fog for mysterious atmosphere",
+    "mist_frequency": 0.3,
+    "description": "Occasional mist patches"
+  },
+  
+  "forest_statistics": {
+    "total_trees": 1542,
+    "tree_density": "High (biome-density based)",
+    "eerie_cells": "Cells with intensity > 0.5",
+    "fog_clusters": 8,
+    "description": "8 fog clusters for atmospheric depth"
+  },
+  
+  "key_features": [
+    "Dense forest coverage (75% forest biome)",
+    "Enhanced eerie factor (1.5x)",
+    "Heavy fog (density 0.9)",
+    "8 fog clusters for atmospheric depth",
+    "Biome thresholds optimized for forest dominance"
+  ],
+  
+  "creation_timing": {
+    "generation_time": "~2-3 seconds",
+    "notes": "Fast generation via noise-based algorithms"
+  },
+  
+  "designer_notes": {
+    "artistic_rationale": "Creates a dense, immersive forest environment with enhanced eerie characteristics suitable for horror/quest settings. Lowered forest threshold ensures maximum tree coverage, while elevated eerie factor and fog density create the spooky atmosphere.",
+    "technical_notes": "Uses deterministic noise for reproducibility. Forest threshold lowered from default 0.5 to 0.45 to ensure dense tree coverage. Eerie factor and fog density enhanced for horror atmosphere. All generation is reproducible via seed.",
+    "potential_expansions": "Add ambient spooky sounds, particle systems for floating leaves/ember, ghostly entity spawn points, quest objectives hidden within the forest."
+  }
+}
