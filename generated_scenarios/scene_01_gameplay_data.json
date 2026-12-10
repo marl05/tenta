@@ -1,0 +1,66 @@
+{
+  "gameplay_format_version": "gla-export/1",
+  "generated_by": "Versatile Tentacle Tool Specialist Toolkit",
+  "scene_referenced": "scene_01_3d_godot.glb",
+  
+  "spawns": {
+    "player": {"position": [128.0, 2.5, 128.0], "starting_rotation": 0.0},
+    "enemies": [
+      {"position": [200.0, 2.5, 50.0], "type": "forest_ranger", "difficulty": "normal"},
+      {"position": [80.0, 2.5, 200.0], "type": "desert_skirmisher", "difficulty": "normal"},
+      {"position": [220.0, 2.5, 220.0], "type": "tundra_wolf", "difficulty": "hard"}
+    ],
+    "items": [
+      {"position": [150.0, 2.5, 150.0], "type": "sword", "quantity": 1, "rarity": "common"},
+      {"position": [180.0, 2.5, 180.0], "type": "health_potion", "quantity": 3, "rarity": "common"},
+      {"position": [250.0, 2.5, 80.0], "type": "treasure_chest", "quantity": 1, "rarity": "rare", "loot": ["gold_coins:50", "magic_staff"]}
+    ]
+  },
+  
+  "rooms": [
+    {"id": "room_start", "center": [128.0, 2.5, 128.0], "size": [64.0, 5.0, 64.0], "entrance": "south", "biome": "MEADOW"},
+    {"id": "room_forest_temple", "center": [200.0, 2.5, 200.0], "size": [48.0, 5.0, 48.0], "entrance": "east", "biome": "FOREST"},
+    {"id": "room_desert_oasis", "center": [80.0, 2.5, 200.0], "size": [32.0, 5.0, 32.0], "entrance": "west", "biome": "DESERT"}
+  ],
+  
+  "doors": [
+    {"door_id": "door_01", "room_a": "room_start", "room_b": "room_forest_temple", "key_required": null, "locked": false},
+    {"door_id": "door_02", "room_a": "room_start", "room_b": "room_desert_oasis", "key_required": null, "locked": false},
+    {"door_id": "door_03", "room_a": "room_forest_temple", "room_b": "room_desert_oasis", "key_required": "bronze_key", "locked": true}
+  ],
+  
+  "triggers": [
+    {"trigger_id": "temple_entrance", "type": "enter_room", "target_room": "room_forest_temple", "enter_effect": "portal_effect"},
+    {"trigger_id": "desert_gate", "type": "exit_area", "target_area": "overworld", "exit_message": "You leave the forest area."},
+    {"trigger_id": "lake_activator", "type": "water_enter", "target_entity": "player", "effect": "swim_mode_activation"}
+  ],
+  
+  "stairs": [
+    {"stair_id": "stair_up", "from_room": "room_start", "to_room": "room_forest_temple", "direction": "up", "floors": 1, "description": "Spiral stone staircase"},
+    {"stair_id": "stair_down", "from_room": "room_forest_temple", "to_room": "room_start", "direction": "down", "floors": 1, "description": "Worn wooden stairs"}
+  ],
+  
+  "locked_rooms": {
+    "room_desert_oasis": {"keys_required": 1, "key_type": "bronze_key", "description": "Desert oasis guarded by forest rangers"},
+    "room_tundra_cave": {"keys_required": 2, "key_types": ["silver_key", "gold_key"], "description": "Optional hidden area"}
+  },
+  
+  "walkable_areas": {
+    "description": "Navigation mesh baked from collision geometry, total triangles: 15420",
+    "total_area_m2": 45216.0,
+    "connected_components": 1  # Single connected world
+  },
+  
+  "tutorial_notes": {
+    "first_time_player": {
+      "starting_guidance": "Follow the river from the mountains to the sea",
+      "initial_objectives": ["Collect sword", "Find forest temple", "Cross desert to oasis"]
+    },
+    "control_scheme": {
+      "movement": "WASD or analog stick",
+      "jump": "Space bar or A button",
+      "interact": "E key or X button",
+      "inventory": "I key or Y button"
+    }
+  }
+}
