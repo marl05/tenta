@@ -1,11 +1,12 @@
-; Engine configuration file for Versatile Tentacle Tool
-; Adapted from Smitner-Studio/tentacle-arm-showcase
+; Engine configuration file for Versatile Tentacle Tool + Specialist Toolkit
+; Adapted from Smitner-Studio/tentacle-arm-showcase and enhanced for 
+# Scenario Design Specialist Toolkit
 
 config_version=5
 
 [application]
-config/name="Versatile Tentacle Tool"
-run/main_scene="uid://versatile-tentacle-tool"
+config/name="Game Scenario Specialist Toolkit"
+run/main_scene="uid://specialist-toolkit"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icons/tentacle_icon.svg"
 
@@ -18,9 +19,9 @@ window/stretch/scale_mode="integer"
 [file_customization]
 folder_colors={
 "res://scripts/": "green",
-"res://shaders/": "purple",
+"res://knowledge/": "blue",
 "res://scenes/": "red",
-"res://svg/": "blue"
+"res://shaders/": "purple"
 }
 
 [rendering]
@@ -33,3 +34,45 @@ environment/defaults/default_clear_color=Color(0.1, 0.1, 0.1, 1)
 [input]
 ui_accept="ui_accept"
 ui_cancel="ui_cancel"
+
+; ===== Specialist Toolkit Configuration =====
+
+; System Registration
+; -----------------
+; Register the specialist systems that will be instantiated in scenes
+; These are the core modules for 2D/3D scenario design
+
+[specialist_toolkit]
+; Terrain generation system
+terrain_generator_class = "TerrainGenerator"
+biome_system_class = "BiomeSystem" 
+river_generator_class = "RiverGenerator"
+validation_system_class = "ValidationSystem"
+scenario_specialist_class = "ScenarioSpecialist"
+
+; Quality presets (from ZyFou/ProceduralTerrains)
+; Fantastic: 1.0x pixel ratio, 6 octaves, High water, High clouds
+; Good: 0.75x, 5 octaves, Medium water, Medium clouds
+; Fast: 0.5x, 4 octaves, Low water, Low clouds
+; Lite: 0.25x, 3 octaves, Stylized water, Disabled clouds
+
+quality_preset = "Good"
+terrain_lod_near = 20.0
+terrain_lod_far = 100.0
+
+; Biome configuration (6 biomes from GameArchitect)
+meadow_altitude_threshold = 0.3
+forest_altitude_threshold = 0.5
+desert_altitude_threshold = 0.6
+tundra_altitude_threshold = 0.7
+mountains_altitude_threshold = 0.85
+
+; River system parameters
+river_min_slope = 0.1
+river_max_meander = 0.3
+river_fork_probability = 0.2
+
+; Validation settings
+validation_check_walkability = true
+validation_check_mesh_quality = true
+validation_detailed_report = true

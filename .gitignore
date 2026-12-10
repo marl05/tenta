@@ -1,0 +1,39 @@
+# Godot Project Gitignore
+# See https://github.com/github/gitignore for official templates
+
+# Godot specific
+.project
+*.iml
+.export_files
+
+# User data
+user://
+
+# Templates
+export_*
+
+# IDE specific
+*.swp
+*.swo
+*.suo
+*.lnk
+
+# Operating system specific
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*.backup
+
+# Temporary files
+*.tmp
+
+# Godot configuration
+local://
+
+# Knowledge base temp files
+knowledge/*.tmp
